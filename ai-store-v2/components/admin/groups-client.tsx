@@ -3,8 +3,19 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import type { ProductGroup, Product } from '@/types'
-interface GroupWithItems extends ProductGroup { product_group_items?: Array<{id:string;product_id:string;sort_order:number;products?:Product}> }
-export default function GroupsClient({ groups, allProducts }: { groups: GroupWithItems[]; allProducts: Product[] }) {
+
+type ProductLite = Pick<Product, 'id' | 'name' | 'images' | 'price'>
+interface GroupWithItems extends ProductGroup {
+  product_group_items?: Array<{ id: string; product_id: string; sort_order: number; products?: ProductLite }>
+}
+
+export default function GroupsClient({
+  groups,
+  allProducts,
+}: {
+  groups: GroupWithItems[]
+  allProducts: ProductLite[]
+}) {
   const router = useRouter()
   const [newGroupName, setNewGroupName] = useState('')
   const [loading, setLoading] = useState(false)

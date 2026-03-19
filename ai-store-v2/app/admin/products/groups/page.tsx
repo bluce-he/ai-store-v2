@@ -6,5 +6,5 @@ export default async function ProductGroupsPage() {
     supabase.from('product_groups').select('*, product_group_items(*, products(id,name,images,price))').order('name'),
     supabase.from('products').select('id,name,images,price').eq('is_active',true).order('name'),
   ])
-  return <div><h1 className="text-2xl font-bold mb-6">商品分组管理</h1><GroupsClient groups={groups as any||[]} allProducts={products||[]} /></div>
+  return <div><h1 className="text-2xl font-bold mb-6">商品分组管理</h1><GroupsClient groups={groups as any||[]} allProducts={(products as any)||[]} /></div>
 }

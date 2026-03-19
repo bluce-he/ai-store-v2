@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!product) notFound()
   const { data: reviews } = await supabase.from('reviews').select('*').eq('product_id', product.id).eq('is_visible', true).order('created_at', { ascending: false })
   const avgRating = reviews?.length ? reviews.reduce((s: number, r: any) => s + r.rating, 0) / reviews.length : 0
-  supabase.from('page_views').insert({ path: `/products/${params.slug}`, product_id: product.id }).then(() => {})
+  supabase.from('page_views').insert({ path: `/products/${slug}`, product_id: product.id }).then(() => {})
   const baseDiscount = getDiscountPct(product.original_price, product.price)
   const bestPromo = (promotions || []).find((p: any) => p.is_active !== false)
   let finalPrice = product.price
